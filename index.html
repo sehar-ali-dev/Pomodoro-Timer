@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced Pomodoro Timer - Boost your productivity with the Pomodoro Technique">
+    <meta name="keywords" content="pomodoro, timer, productivity, focus, work, break">
+    <title>Pomodoro Timer - Focus & Productivity</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="app-title">🍅 Pomodoro Timer</h1>
+            <p class="app-subtitle">Stay focused, be productive</p>
+        </header>
+
+        <main class="timer-section">
+            <!-- Session Type Selector -->
+            <div class="session-selector" role="tablist" aria-label="Session types">
+                <button 
+                    class="session-btn active" 
+                    data-session="work" 
+                    role="tab" 
+                    aria-selected="true"
+                    aria-controls="timer-display"
+                    id="work-tab"
+                >
+                    Work
+                </button>
+                <button 
+                    class="session-btn" 
+                    data-session="shortBreak" 
+                    role="tab" 
+                    aria-selected="false"
+                    aria-controls="timer-display"
+                    id="short-break-tab"
+                >
+                    Short Break
+                </button>
+                <button 
+                    class="session-btn" 
+                    data-session="longBreak" 
+                    role="tab" 
+                    aria-selected="false"
+                    aria-controls="timer-display"
+                    id="long-break-tab"
+                >
+                    Long Break
+                </button>
+            </div>
+
+            <!-- Timer Display -->
+            <div class="timer-display" id="timer-display" role="timer" aria-live="polite" aria-atomic="true">
+                <div class="timer-circle">
+                    <svg class="progress-ring" viewBox="0 0 200 200">
+                        <circle 
+                            class="progress-ring-bg" 
+                            cx="100" 
+                            cy="100" 
+                            r="90"
+                        />
+                        <circle 
+                            class="progress-ring-circle" 
+                            cx="100" 
+                            cy="100" 
+                            r="90"
+                            stroke-dasharray="565.48"
+                            stroke-dashoffset="0"
+                        />
+                    </svg>
+                    <div class="timer-text">
+                        <span class="time-display" id="time-display">25:00</span>
+                        <span class="session-label" id="session-label">Work Session</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="timer-controls">
+                <button 
+                    class="control-btn primary-btn" 
+                    id="start-btn" 
+                    aria-label="Start timer"
+                >
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-text">Start</span>
+                </button>
+                <button 
+                    class="control-btn secondary-btn" 
+                    id="pause-btn" 
+                    aria-label="Pause timer"
+                    disabled
+                >
+                    <span class="btn-icon">⏸</span>
+                    <span class="btn-text">Pause</span>
+                </button>
+                <button 
+                    class="control-btn secondary-btn" 
+                    id="reset-btn" 
+                    aria-label="Reset timer"
+                >
+                    <span class="btn-icon">↺</span>
+                    <span class="btn-text">Reset</span>
+                </button>
+            </div>
+
+            <!-- Session Counter -->
+            <div class="session-counter" aria-live="polite">
+                <span class="counter-label">Completed Sessions:</span>
+                <span class="counter-value" id="session-count">0</span>
+                <span class="counter-target">/ 4</span>
+            </div>
+
+            <!-- Settings Panel -->
+            <div class="settings-panel">
+                <button 
+                    class="settings-toggle" 
+                    id="settings-toggle" 
+                    aria-expanded="false"
+                    aria-controls="settings-content"
+                >
+                    <span>⚙️ Settings</span>
+                </button>
+                <div class="settings-content" id="settings-content" hidden>
+                    <div class="setting-item">
+                        <label for="work-duration">Work Duration (minutes):</label>
+                        <input 
+                            type="number" 
+                            id="work-duration" 
+                            min="1" 
+                            max="60" 
+                            value="25"
+                            aria-describedby="work-duration-desc"
+                        >
+                        <span id="work-duration-desc" class="setting-desc">Default: 25 minutes</span>
+                    </div>
+                    <div class="setting-item">
+                        <label for="short-break-duration">Short Break (minutes):</label>
+                        <input 
+                            type="number" 
+                            id="short-break-duration" 
+                            min="1" 
+                            max="30" 
+                            value="5"
+                            aria-describedby="short-break-desc"
+                        >
+                        <span id="short-break-desc" class="setting-desc">Default: 5 minutes</span>
+                    </div>
+                    <div class="setting-item">
+                        <label for="long-break-duration">Long Break (minutes):</label>
+                        <input 
+                            type="number" 
+                            id="long-break-duration" 
+                            min="1" 
+                            max="60" 
+                            value="15"
+                            aria-describedby="long-break-desc"
+                        >
+                        <span id="long-break-desc" class="setting-desc">Default: 15 minutes</span>
+                    </div>
+                    <div class="setting-item">
+                        <label for="sound-toggle">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            Enable Sound Notifications
+                        </label>
+                    </div>
+                    <button class="save-settings-btn" id="save-settings">Save Settings</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Keyboard Shortcuts Info -->
+        <aside class="shortcuts-info" aria-label="Keyboard shortcuts">
+            <h3>⌨️ Keyboard Shortcuts</h3>
+            <ul>
+                <li><kbd>Space</kbd> - Start/Pause</li>
+                <li><kbd>R</kbd> - Reset</li>
+                <li><kbd>1</kbd> - Work Session</li>
+                <li><kbd>2</kbd> - Short Break</li>
+                <li><kbd>3</kbd> - Long Break</li>
+                <li><kbd>S</kbd> - Toggle Settings</li>
+            </ul>
+        </aside>
+
+        <footer class="app-footer">
+            <p>Built with ❤️ using HTML, CSS & JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
