@@ -2,6 +2,13 @@
 
 A modern, feature-rich Pomodoro Timer web application built with pure HTML, CSS, and JavaScript. This application helps you boost productivity using the Pomodoro Technique - 25-minute work intervals separated by short breaks.
 
+
+Live site:https://sehar-ali-dev.github.io/Pomodoro-Timer/
+
+
+repo link: https://github.com/sehar-ali-dev/Pomodoro-Timer/
+
+
 ![Pomodoro Timer](https://img.shields.io/badge/HTML5-orange) ![CSS3](https://img.shields.io/badge/CSS3-blue) ![JavaScript](https://img.shields.io/badge/JavaScript-yellow) ![Accessibility](https://img.shields.io/badge/Accessibility-green)
 
 ## 🌟 Features
@@ -258,3 +265,6 @@ For questions or suggestions, feel free to open an issue in the repository.
 **Built with ❤️ using HTML, CSS & JavaScript**
 
 Happy Productivity! 🍅
+
+
+https://roadmap.sh/projects/pomodoro-timer
